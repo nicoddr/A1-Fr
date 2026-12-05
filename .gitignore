@@ -1,6 +1,11 @@
 node_modules/
 dist/
 scripts/extracted/
+scripts/__pycache__/
+__pycache__/
+*.pyc
+tsconfig.tsbuildinfo
+A1 Fr/
 .impeccable/review/
 .impeccable/questions/
 .impeccable/mocks/

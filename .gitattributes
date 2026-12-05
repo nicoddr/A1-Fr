@@ -1,2 +1,6 @@
-# Auto detect text files and perform LF normalization
 * text=auto
+*.mp3 binary
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.webp binary
