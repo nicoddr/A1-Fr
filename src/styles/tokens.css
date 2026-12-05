@@ -1,0 +1,74 @@
+@import './fonts.css';
+
+:root {
+  /* Typography */
+  --font-sans: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Surfaces — Porcelain & White Atelier */
+  --bg-workspace: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-hover: #e2e8f0;
+
+  /* Borders */
+  --border-hairline: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Text Ink */
+  --ink-primary: #0f172a;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+
+  /* Outremer Navy Curriculum Rail */
+  --rail-bg: #10233e;
+  --rail-surface: #183052;
+  --rail-active-frost: #1e3a5f;
+  --rail-border: #223e66;
+  --rail-ink: #f8fafc;
+  --rail-ink-muted: #b6c8e0;
+  --rail-accent: #1d4ed8;
+
+  /* Semantic Accents */
+  --cobalt: #1d4ed8;
+  --cobalt-hover: #1e40af;
+  --cobalt-tint: #eff6ff;
+  --cobalt-border: #bfdbfe;
+
+  --jade: #0f766e;
+  --jade-hover: #115e59;
+  --jade-tint: #f0fdfa;
+  --jade-border: #99f6e4;
+
+  --emerald: #15803d;
+  --emerald-hover: #166534;
+  --emerald-tint: #f0fdf4;
+  --emerald-border: #bbf7d0;
+
+  --rose: #be123c;
+  --rose-hover: #9f1239;
+  --rose-tint: #fff1f2;
+  --rose-border: #fecdd3;
+
+  --amber-ink: #92400e;
+  --amber-tint: #fffbeb;
+  --amber-border: #fde68a;
+
+  /* Layout & Radius */
+  --rail-width: 272px;
+  --content-max: 920px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  /* Shadows — Soft, directional only */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 6px -1px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-drawer: -12px 0 32px -8px rgba(15, 23, 42, 0.16);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 150ms var(--ease-out);
+  --t-med: 220ms var(--ease-out);
+}

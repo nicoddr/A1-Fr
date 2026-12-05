@@ -1,0 +1,9 @@
+node_modules/
+dist/
+scripts/extracted/
+.impeccable/review/
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/config.local.json
+*.log
+*.pdf

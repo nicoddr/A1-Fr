@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T17:51:00+02:00",
+  "title": "Design System: Atelier Français A1.1",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Cobalt Action Blue",
+        "canonical": "#1d4ed8",
+        "tonalRamp": ["#0f2461", "#1e3a8a", "#1e40af", "#1d4ed8", "#3b82f6", "#93c5fd", "#bfdbfe", "#eff6ff"]
+      },
+      "secondary-jade": {
+        "role": "secondary",
+        "displayName": "Verdigris Slow-Voice Jade",
+        "canonical": "#0f766e",
+        "tonalRamp": ["#042f2e", "#134e4a", "#115e59", "#0f766e", "#14b8a6", "#5eead4", "#99f6e4", "#f0fdfa"]
+      },
+      "rail-outremer": {
+        "role": "neutral",
+        "displayName": "Outremer Navy Rail",
+        "canonical": "#10233e",
+        "tonalRamp": ["#091526", "#10233e", "#183052", "#1e3a5f", "#223e66", "#4b6a94", "#b6c8e0", "#f8fafc"]
+      },
+      "porcelain-workspace": {
+        "role": "neutral",
+        "displayName": "Porcelain Workspace",
+        "canonical": "#f8fafc",
+        "tonalRamp": ["#0f172a", "#334155", "#475569", "#64748b", "#cbd5e1", "#e2e8f0", "#f1f5f9", "#f8fafc"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Overview Display", "purpose": "Course Overview primary heading." },
+      "headline": { "displayName": "Lesson Title", "purpose": "Active French lesson heading inside LessonPlayer." },
+      "body": { "displayName": "Body & Dialogues", "purpose": "English explanations and French dialogue reading." },
+      "mono": { "displayName": "Phonetics & Timers", "purpose": "IPA phonetic transcriptions and tabular audio durations." }
+    },
+    "shadows": [
+      { "name": "shadow-xs", "value": "0 1px 2px rgba(15, 23, 42, 0.04)", "purpose": "Subtle resting separation on unit summary panels." },
+      { "name": "shadow-sm", "value": "0 2px 6px -1px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04)", "purpose": "Sticky audio transport strip and active dialogue row." },
+      { "name": "shadow-drawer", "value": "-12px 0 32px -8px rgba(15, 23, 42, 0.16)", "purpose": "Slide-over Reference Toolbox drawer edge." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Responsive button, pill, and drawer state transitions." },
+      { "name": "t-fast", "value": "150ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Hover, toggle chips, and active playback buttons." },
+      { "name": "t-med", "value": "220ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Mobile rail drawer and Reference Toolbox slide transitions." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "960px" },
+      { "name": "compact", "value": "640px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary lesson navigation and answer submission CTA.",
+      "html": "<button class=\"ds-btn-primary\">Continue lesson</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px; border-radius: var(--radius-sm, 6px); border: 1px solid transparent; background: var(--cobalt, #1d4ed8); color: #ffffff; font-family: var(--font-sans, sans-serif); font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: var(--cobalt-hover, #1e40af); } .ds-btn-primary:focus-visible { outline: 2px solid var(--cobalt, #1d4ed8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Dual-Speed Mini Audio Pills",
+      "kind": "chip",
+      "refersTo": "audio-mini-slow",
+      "description": "Paired Normal 1x (Cobalt) and Lent 0.75x (Jade) playback pills for examples and drills.",
+      "html": "<div style=\"display:flex;gap:6px;\"><button class=\"ds-audio-normal\">1× Normal</button><button class=\"ds-audio-slow\">0.75× Lent</button></div>",
+      "css": ".ds-audio-normal, .ds-audio-slow { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 9999px; font-size: 0.78rem; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums; transition: all 150ms ease; } .ds-audio-normal { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; } .ds-audio-normal:hover { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; } .ds-audio-slow { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; } .ds-audio-slow:hover { background: #0f766e; color: #ffffff; border-color: #0f766e; }"
+    },
+    {
+      "name": "Stage Stepper Pill",
+      "kind": "nav",
+      "refersTo": "stage-pill-active",
+      "description": "5-stage lesson progression indicator.",
+      "html": "<div style=\"display:flex;gap:6px;\"><button class=\"ds-stage is-done\">1. Mise en route</button><button class=\"ds-stage is-active\">2. Écoute</button><button class=\"ds-stage\">3. Le prof</button></div>",
+      "css": ".ds-stage { padding: 6px 12px; border-radius: 9999px; border: 1px solid #e2e8f0; background: #ffffff; color: #475569; font-size: 0.82rem; font-weight: 600; cursor: pointer; } .ds-stage.is-active { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; } .ds-stage.is-done { background: #f0fdf4; border-color: #bbf7d0; color: #15803d; }"
+    },
+    {
+      "name": "Dialogue Line Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Interactive French dialogue row with legible silent letters and Jade liaison arcs.",
+      "html": "<div class=\"ds-dlg-line\"><div class=\"ds-dlg-sp\">Le serveur</div><div class=\"ds-dlg-fr\">Vou<span class=\"ds-silent\">s</span><span class=\"ds-arc\">‿</span>avez choisi ?</div><div class=\"ds-dlg-ipa\">[vuz‿ave ʃwazi]</div></div>",
+      "css": ".ds-dlg-line { background: #eff6ff; border: 1px solid #1d4ed8; border-radius: 10px; padding: 13px 16px; box-shadow: 0 2px 6px -1px rgba(15,23,42,0.06); } .ds-dlg-sp { font-size: 0.8rem; font-weight: 700; color: #475569; margin-bottom: 4px; } .ds-dlg-fr { font-size: 1.05rem; font-weight: 500; color: #0f172a; } .ds-silent { color: #475569; text-decoration: underline dotted #64748b; text-underline-offset: 3px; } .ds-arc { color: #0f766e; font-weight: 700; } .ds-dlg-ipa { margin-top: 5px; font-family: var(--font-mono, monospace); font-size: 0.8rem; color: #0f766e; }"
+    },
+    {
+      "name": "Accent-Assisted Input",
+      "kind": "input",
+      "refersTo": "card-surface",
+      "description": "Inline workbook fill-blank input paired with French diacritic quick key.",
+      "html": "<div style=\"display:flex;gap:8px;align-items:center;\"><input class=\"ds-input\" value=\"S'il vous plaît\" /><button class=\"ds-chip\">é</button><button class=\"ds-chip\">ç</button></div>",
+      "css": ".ds-input { padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.94rem; } .ds-input:focus { outline: 2px solid #1d4ed8; outline-offset: 1px; border-color: #1d4ed8; } .ds-chip { min-width: 30px; height: 30px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-weight: 600; cursor: pointer; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Outremer & Porcelain French Atelier",
+    "overview": "Atelier Français A1.1 treats adult beginner French study like a calm, high-clarity private tutor desk rather than a gamified mobile quiz. An Outremer Navy curriculum rail anchors navigation across Units 0–4 while the main workspace keeps French text, IPA phonetics, dual-speed audio transport, and Édito workbook drills crisp on porcelain-white surfaces.",
+    "keyCharacteristics": [
+      "Deep Outremer Navy navigation rail paired with a porcelain study workspace and crisp hairline card borders",
+      "Strict semantic separation between Normal 1× audio (Cobalt) and Slow 0.75× / 0.6× teacher audio & phonetics (Verdigris Jade)",
+      "Self-hosted variable typography (Hanken Grotesk + JetBrains Mono) engineered for full French diacritics and IPA readability offline",
+      "Adult operate-mode structure with zero cartoon mascots, zero streak anxiety, zero eyebrow kickers, and zero one-sided accent stripes"
+    ],
+    "rules": [
+      { "name": "The Dual-Speed Semantic Rule", "body": "Normal-speed native French uses Cobalt; slow teacher speech and phonetic/liaison cues use Verdigris Jade. Neither hue decorates unrelated chrome.", "section": "colors" },
+      { "name": "The Zero-Kicker Rule", "body": "Headings lead on their own weight; lesson/unit metadata badges and book page references always sit cleanly below the heading, never above as eyebrow kickers.", "section": "typography" },
+      { "name": "The Hairline-Over-Drop-Shadow Rule", "body": "Cards and callouts never stack heavy shadows or one-sided border stripes; every panel uses a clean full 1px border and light tonal wash.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep Normal 1× controls and primary actions in Cobalt (#1d4ed8) and reserve Verdigris Jade (#0f766e) strictly for slow 0.75×/0.6× audio, phonetics, and liaison hints.",
+      "Do format silent letters at >=4.5:1 contrast (#475569 + dotted underline) rather than low-opacity fading.",
+      "Do keep full 1px borders on cards and callouts, paired with clean SVG icons from lucide-react.",
+      "Do load all typography from self-hosted /fonts/*.woff2 assets so offline study matches online rendering identically."
+    ],
+    "donts": [
+      "Don't place eyebrow kickers above headings, gradient text treatments, or hard offset box-shadow blocks anywhere in the workspace.",
+      "Don't use one-sided 4px left border stripes on rounded cards or callout boxes.",
+      "Don't substitute Unicode emojis for UI icons or wrap .lesson-header as a second sticky stack over .dialogue-sticky-strip."
+    ]
+  }
+}
